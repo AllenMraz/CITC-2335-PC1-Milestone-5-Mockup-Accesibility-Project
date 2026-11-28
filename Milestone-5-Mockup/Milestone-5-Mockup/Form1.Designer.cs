@@ -100,6 +100,7 @@
             btn_modifyItem.TabIndex = 5;
             btn_modifyItem.Text = "Modify Item";
             btn_modifyItem.UseVisualStyleBackColor = true;
+            btn_modifyItem.Click += btn_modifyItem_Click;
             // 
             // btn_viewItem
             // 

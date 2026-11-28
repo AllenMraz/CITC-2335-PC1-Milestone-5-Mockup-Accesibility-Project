@@ -9,7 +9,7 @@ namespace Milestone_5_Mockup
         }
 
         // I moved the list outside of the
-        List<DatabaseItem> accessibleItems = ObjectListFromFilePath.GetObjects();
+        public List<DatabaseItem> accessibleItems = ObjectListFromFilePath.GetObjects();
 
 
         // Creates a child form, takes object from child form, adds it to list box.
@@ -50,7 +50,7 @@ namespace Milestone_5_Mockup
 
             string firstName = string.Empty;
 
-            // this is a test for later
+            // This displays the first row as descriptors for what the information displayed is.
 
             lbx_itemDisplay.Items.Add("Item Name".PadRight(20) +
                                     "Textbook/Software".PadRight(20) +
@@ -61,7 +61,7 @@ namespace Milestone_5_Mockup
             foreach (var t in results)
             {
 
-                // commented out because this hasn't been updated for the project yet.
+                // This has been updated to display the item information from the linq query.
 
                 lbx_itemDisplay.Items.Add(Fit(t.ItemName, 20) +
                                             Fit(t.TextbookOrSoftware, 20) +
@@ -96,9 +96,18 @@ namespace Milestone_5_Mockup
 
         }
 
-        private void btn_createItem_Click(object sender, EventArgs e)
+        private void btn_modifyItem_Click(object sender, EventArgs e)
         {
+            using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex - 1, accessibleItems[lbx_itemDisplay.SelectedIndex - 1]))
+            {
+                if (child.ShowDialog() == DialogResult.OK)
+                {
+                    var itemToAdd = child.item;
+                    accessibleItems[lbx_itemDisplay.SelectedIndex - 1] = itemToAdd;
+                    displayCurrentItems();
+                }
 
+            }
         }
     }
 }

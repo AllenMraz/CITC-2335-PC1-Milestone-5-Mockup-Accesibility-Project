@@ -1,14 +1,14 @@
-﻿namespace Mockup
+﻿namespace Milestone_5_Mockup
 {
     partial class ItemModification
     {
         /// <summary>
-        ///  Required designer variable.
+        /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
-        ///  Clean up any resources being used.
+        /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
@@ -23,362 +23,375 @@
         #region Windows Form Designer generated code
 
         /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            textBox4 = new TextBox();
-            textBox5 = new TextBox();
-            textBox6 = new TextBox();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
-            label6 = new Label();
-            label7 = new Label();
-            label8 = new Label();
-            textBox7 = new TextBox();
-            label9 = new Label();
-            textBox8 = new TextBox();
-            label10 = new Label();
-            textBox9 = new TextBox();
-            label11 = new Label();
-            textBox10 = new TextBox();
-            label12 = new Label();
-            textBox11 = new TextBox();
-            label13 = new Label();
-            textBox12 = new TextBox();
-            button1 = new Button();
-            button2 = new Button();
+            label14 = new Label();
+            txt_itemVer = new TextBox();
             label1 = new Label();
-            textBox13 = new TextBox();
-            label18 = new Label();
+            txt_vpatOutreach = new TextBox();
+            button2 = new Button();
+            button1 = new Button();
+            label13 = new Label();
+            txt_notes = new TextBox();
+            label12 = new Label();
+            txt_finalApproval = new TextBox();
+            label11 = new Label();
+            txt_internalRisk = new TextBox();
+            label10 = new Label();
+            txt_outsideRisk = new TextBox();
+            label9 = new Label();
+            txt_itemName = new TextBox();
+            label8 = new Label();
+            txt_vpatLink = new TextBox();
+            label7 = new Label();
+            label6 = new Label();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
+            label2 = new Label();
+            txt_requestDate = new TextBox();
+            txt_requesting = new TextBox();
+            txt_class = new TextBox();
+            txt_vpatStatus = new TextBox();
+            txt_publisher = new TextBox();
+            txt_type = new TextBox();
             SuspendLayout();
             // 
-            // textBox1
+            // label14
             // 
-            textBox1.Location = new Point(294, 51);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(150, 31);
-            textBox1.TabIndex = 2;
-            textBox1.Text = "Textbook";
+            label14.AutoSize = true;
+            label14.Location = new Point(31, 397);
+            label14.Name = "label14";
+            label14.Size = new Size(111, 25);
+            label14.TabIndex = 89;
+            label14.Text = "Item Version";
             // 
-            // textBox2
+            // txt_itemVer
             // 
-            textBox2.Location = new Point(294, 134);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(150, 31);
-            textBox2.TabIndex = 3;
-            textBox2.Text = "John Wiley & Sons";
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(294, 222);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(150, 31);
-            textBox3.TabIndex = 4;
-            textBox3.Text = "Obtained";
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(294, 321);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(150, 31);
-            textBox4.TabIndex = 5;
-            textBox4.Text = "CITC-2335-PC1";
-            // 
-            // textBox5
-            // 
-            textBox5.Location = new Point(294, 423);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(150, 31);
-            textBox5.TabIndex = 6;
-            textBox5.Text = "Example Name";
-            // 
-            // textBox6
-            // 
-            textBox6.Location = new Point(27, 523);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(150, 31);
-            textBox6.TabIndex = 7;
-            textBox6.Text = "11/4/2026";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(294, 23);
-            label2.Name = "label2";
-            label2.Size = new Size(161, 25);
-            label2.TabIndex = 8;
-            label2.Text = "Textbook/Software";
-            label2.Click += label2_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(294, 106);
-            label3.Name = "label3";
-            label3.Size = new Size(84, 25);
-            label3.TabIndex = 9;
-            label3.Text = "Publisher";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(294, 194);
-            label4.Name = "label4";
-            label4.Size = new Size(101, 25);
-            label4.TabIndex = 10;
-            label4.Text = "Vpat Status";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(294, 293);
-            label5.Name = "label5";
-            label5.Size = new Size(161, 25);
-            label5.TabIndex = 11;
-            label5.Text = "Class needing item";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(294, 395);
-            label6.Name = "label6";
-            label6.Size = new Size(181, 25);
-            label6.TabIndex = 12;
-            label6.Text = "Requesting individual";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(27, 495);
-            label7.Name = "label7";
-            label7.Size = new Size(152, 25);
-            label7.TabIndex = 13;
-            label7.Text = "Vpat request date";
-            label7.Click += label7_Click;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(498, 23);
-            label8.Name = "label8";
-            label8.Size = new Size(84, 25);
-            label8.TabIndex = 15;
-            label8.Text = "Vpat Link";
-            // 
-            // textBox7
-            // 
-            textBox7.Location = new Point(498, 51);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(150, 31);
-            textBox7.TabIndex = 14;
-            textBox7.Text = "Example Link";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(27, 23);
-            label9.Name = "label9";
-            label9.Size = new Size(100, 25);
-            label9.TabIndex = 17;
-            label9.Text = "Item Name";
-            // 
-            // textBox8
-            // 
-            textBox8.Location = new Point(27, 51);
-            textBox8.Multiline = true;
-            textBox8.Name = "textBox8";
-            textBox8.Size = new Size(236, 202);
-            textBox8.TabIndex = 16;
-            textBox8.Text = "Systems Analysis and Design, 5th Edition - Alan Dennis, Barbara";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(498, 194);
-            label10.Name = "label10";
-            label10.Size = new Size(210, 25);
-            label10.TabIndex = 19;
-            label10.Text = "Outside Risk Assessment";
-            // 
-            // textBox9
-            // 
-            textBox9.Location = new Point(498, 222);
-            textBox9.Name = "textBox9";
-            textBox9.Size = new Size(150, 31);
-            textBox9.TabIndex = 18;
-            textBox9.Text = "Passed";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(498, 293);
-            label11.Name = "label11";
-            label11.Size = new Size(207, 25);
-            label11.TabIndex = 21;
-            label11.Text = "Internal Risk Assessment";
-            // 
-            // textBox10
-            // 
-            textBox10.Location = new Point(498, 321);
-            textBox10.Name = "textBox10";
-            textBox10.Size = new Size(150, 31);
-            textBox10.TabIndex = 20;
-            textBox10.Text = "Failed";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Location = new Point(498, 395);
-            label12.Name = "label12";
-            label12.Size = new Size(126, 25);
-            label12.TabIndex = 23;
-            label12.Text = "Final Approval";
-            // 
-            // textBox11
-            // 
-            textBox11.Location = new Point(498, 423);
-            textBox11.Name = "textBox11";
-            textBox11.Size = new Size(150, 31);
-            textBox11.TabIndex = 22;
-            textBox11.Text = "Denied";
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Location = new Point(27, 293);
-            label13.Name = "label13";
-            label13.Size = new Size(146, 25);
-            label13.TabIndex = 25;
-            label13.Text = "Additional Notes";
-            // 
-            // textBox12
-            // 
-            textBox12.Location = new Point(27, 321);
-            textBox12.Multiline = true;
-            textBox12.Name = "textBox12";
-            textBox12.Size = new Size(236, 132);
-            textBox12.TabIndex = 24;
-            textBox12.Text = "Item is not being judged, this is a mockup being used to make the milestone 4 look more realistic.";
-            // 
-            // button1
-            // 
-            button1.Location = new Point(482, 520);
-            button1.Name = "button1";
-            button1.Size = new Size(166, 34);
-            button1.TabIndex = 26;
-            button1.Text = "Submit Changes";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(294, 521);
-            button2.Name = "button2";
-            button2.Size = new Size(166, 34);
-            button2.TabIndex = 27;
-            button2.Text = "Cancel Changes";
-            button2.UseVisualStyleBackColor = true;
+            txt_itemVer.Location = new Point(31, 425);
+            txt_itemVer.Name = "txt_itemVer";
+            txt_itemVer.Size = new Size(150, 31);
+            txt_itemVer.TabIndex = 88;
+            txt_itemVer.Text = "1.0";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(498, 106);
+            label1.Location = new Point(500, 108);
             label1.Name = "label1";
             label1.Size = new Size(162, 25);
-            label1.TabIndex = 29;
+            label1.TabIndex = 87;
             label1.Text = "Vpat outreach date";
             // 
-            // textBox13
+            // txt_vpatOutreach
             // 
-            textBox13.Location = new Point(498, 134);
-            textBox13.Name = "textBox13";
-            textBox13.Size = new Size(150, 31);
-            textBox13.TabIndex = 28;
-            textBox13.Text = "11/4/2026";
+            txt_vpatOutreach.Location = new Point(500, 136);
+            txt_vpatOutreach.Name = "txt_vpatOutreach";
+            txt_vpatOutreach.Size = new Size(150, 31);
+            txt_vpatOutreach.TabIndex = 86;
+            txt_vpatOutreach.Text = "11/4/2026";
             // 
-            // label18
+            // button2
             // 
-            label18.AutoSize = true;
-            label18.Location = new Point(458, -47);
-            label18.Name = "label18";
-            label18.Size = new Size(0, 25);
-            label18.TabIndex = 34;
+            button2.Location = new Point(296, 525);
+            button2.Name = "button2";
+            button2.Size = new Size(166, 34);
+            button2.TabIndex = 85;
+            button2.Text = "Cancel Modification";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(484, 524);
+            button1.Name = "button1";
+            button1.Size = new Size(166, 34);
+            button1.TabIndex = 84;
+            button1.Text = "Modify Item";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += confirmModification;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(29, 194);
+            label13.Name = "label13";
+            label13.Size = new Size(146, 25);
+            label13.TabIndex = 83;
+            label13.Text = "Additional Notes";
+            // 
+            // txt_notes
+            // 
+            txt_notes.Location = new Point(29, 222);
+            txt_notes.Multiline = true;
+            txt_notes.Name = "txt_notes";
+            txt_notes.Size = new Size(236, 132);
+            txt_notes.TabIndex = 82;
+            txt_notes.Text = "This is a sample item to auto populate the list again with this.";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(500, 397);
+            label12.Name = "label12";
+            label12.Size = new Size(126, 25);
+            label12.TabIndex = 81;
+            label12.Text = "Final Approval";
+            // 
+            // txt_finalApproval
+            // 
+            txt_finalApproval.Location = new Point(500, 425);
+            txt_finalApproval.Name = "txt_finalApproval";
+            txt_finalApproval.Size = new Size(150, 31);
+            txt_finalApproval.TabIndex = 80;
+            txt_finalApproval.Text = "Denied";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(500, 295);
+            label11.Name = "label11";
+            label11.Size = new Size(207, 25);
+            label11.TabIndex = 79;
+            label11.Text = "Internal Risk Assessment";
+            // 
+            // txt_internalRisk
+            // 
+            txt_internalRisk.Location = new Point(500, 323);
+            txt_internalRisk.Name = "txt_internalRisk";
+            txt_internalRisk.Size = new Size(150, 31);
+            txt_internalRisk.TabIndex = 78;
+            txt_internalRisk.Text = "Failed";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(500, 196);
+            label10.Name = "label10";
+            label10.Size = new Size(210, 25);
+            label10.TabIndex = 77;
+            label10.Text = "Outside Risk Assessment";
+            // 
+            // txt_outsideRisk
+            // 
+            txt_outsideRisk.Location = new Point(500, 224);
+            txt_outsideRisk.Name = "txt_outsideRisk";
+            txt_outsideRisk.Size = new Size(150, 31);
+            txt_outsideRisk.TabIndex = 76;
+            txt_outsideRisk.Text = "Passed";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(29, 25);
+            label9.Name = "label9";
+            label9.Size = new Size(100, 25);
+            label9.TabIndex = 75;
+            label9.Text = "Item Name";
+            // 
+            // txt_itemName
+            // 
+            txt_itemName.Location = new Point(29, 53);
+            txt_itemName.Multiline = true;
+            txt_itemName.Name = "txt_itemName";
+            txt_itemName.Size = new Size(236, 114);
+            txt_itemName.TabIndex = 74;
+            txt_itemName.Text = "Systems Analysis and Design, 5th Edition - Alan Dennis, Barbara";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(500, 25);
+            label8.Name = "label8";
+            label8.Size = new Size(84, 25);
+            label8.TabIndex = 73;
+            label8.Text = "Vpat Link";
+            // 
+            // txt_vpatLink
+            // 
+            txt_vpatLink.Location = new Point(500, 53);
+            txt_vpatLink.Name = "txt_vpatLink";
+            txt_vpatLink.Size = new Size(150, 31);
+            txt_vpatLink.TabIndex = 72;
+            txt_vpatLink.Text = "Example Link";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(29, 499);
+            label7.Name = "label7";
+            label7.Size = new Size(152, 25);
+            label7.TabIndex = 71;
+            label7.Text = "Vpat request date";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(296, 397);
+            label6.Name = "label6";
+            label6.Size = new Size(181, 25);
+            label6.TabIndex = 70;
+            label6.Text = "Requesting individual";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(296, 295);
+            label5.Name = "label5";
+            label5.Size = new Size(161, 25);
+            label5.TabIndex = 69;
+            label5.Text = "Class needing item";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(296, 196);
+            label4.Name = "label4";
+            label4.Size = new Size(101, 25);
+            label4.TabIndex = 68;
+            label4.Text = "Vpat Status";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(296, 108);
+            label3.Name = "label3";
+            label3.Size = new Size(84, 25);
+            label3.TabIndex = 67;
+            label3.Text = "Publisher";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(296, 25);
+            label2.Name = "label2";
+            label2.Size = new Size(161, 25);
+            label2.TabIndex = 66;
+            label2.Text = "Textbook/Software";
+            // 
+            // txt_requestDate
+            // 
+            txt_requestDate.Location = new Point(29, 527);
+            txt_requestDate.Name = "txt_requestDate";
+            txt_requestDate.Size = new Size(150, 31);
+            txt_requestDate.TabIndex = 65;
+            txt_requestDate.Text = "11/4/2026";
+            // 
+            // txt_requesting
+            // 
+            txt_requesting.Location = new Point(296, 425);
+            txt_requesting.Name = "txt_requesting";
+            txt_requesting.Size = new Size(150, 31);
+            txt_requesting.TabIndex = 64;
+            txt_requesting.Text = "Example Name";
+            // 
+            // txt_class
+            // 
+            txt_class.Location = new Point(296, 323);
+            txt_class.Name = "txt_class";
+            txt_class.Size = new Size(150, 31);
+            txt_class.TabIndex = 63;
+            txt_class.Text = "CITC-2335-PC1";
+            // 
+            // txt_vpatStatus
+            // 
+            txt_vpatStatus.Location = new Point(296, 224);
+            txt_vpatStatus.Name = "txt_vpatStatus";
+            txt_vpatStatus.Size = new Size(150, 31);
+            txt_vpatStatus.TabIndex = 62;
+            txt_vpatStatus.Text = "Obtained";
+            // 
+            // txt_publisher
+            // 
+            txt_publisher.Location = new Point(296, 136);
+            txt_publisher.Name = "txt_publisher";
+            txt_publisher.Size = new Size(150, 31);
+            txt_publisher.TabIndex = 61;
+            txt_publisher.Text = "John Wiley & Sons";
+            // 
+            // txt_type
+            // 
+            txt_type.Location = new Point(296, 53);
+            txt_type.Name = "txt_type";
+            txt_type.Size = new Size(150, 31);
+            txt_type.TabIndex = 60;
+            txt_type.Text = "Textbook";
             // 
             // ItemModification
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(735, 585);
-            Controls.Add(label18);
+            ClientSize = new Size(739, 585);
+            Controls.Add(label14);
+            Controls.Add(txt_itemVer);
             Controls.Add(label1);
-            Controls.Add(textBox13);
+            Controls.Add(txt_vpatOutreach);
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(label13);
-            Controls.Add(textBox12);
+            Controls.Add(txt_notes);
             Controls.Add(label12);
-            Controls.Add(textBox11);
+            Controls.Add(txt_finalApproval);
             Controls.Add(label11);
-            Controls.Add(textBox10);
+            Controls.Add(txt_internalRisk);
             Controls.Add(label10);
-            Controls.Add(textBox9);
+            Controls.Add(txt_outsideRisk);
             Controls.Add(label9);
-            Controls.Add(textBox8);
+            Controls.Add(txt_itemName);
             Controls.Add(label8);
-            Controls.Add(textBox7);
+            Controls.Add(txt_vpatLink);
             Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
-            Controls.Add(textBox6);
-            Controls.Add(textBox5);
-            Controls.Add(textBox4);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
+            Controls.Add(txt_requestDate);
+            Controls.Add(txt_requesting);
+            Controls.Add(txt_class);
+            Controls.Add(txt_vpatStatus);
+            Controls.Add(txt_publisher);
+            Controls.Add(txt_type);
             Name = "ItemModification";
-            Text = "Item Modification";
+            Text = "Form2";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private TextBox textBox3;
-        private TextBox textBox4;
-        private TextBox textBox5;
-        private TextBox textBox6;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private Label label5;
-        private Label label6;
-        private Label label7;
-        private Label label8;
-        private TextBox textBox7;
-        private Label label9;
-        private TextBox textBox8;
-        private Label label10;
-        private TextBox textBox9;
-        private Label label11;
-        private TextBox textBox10;
-        private Label label12;
-        private TextBox textBox11;
-        private Label label13;
-        private TextBox textBox12;
-        private Button button1;
-        private Button button2;
+
+        private Label label14;
+        private TextBox txt_itemVer;
         private Label label1;
-        private TextBox textBox13;
-        private Label label18;
+        private TextBox txt_vpatOutreach;
+        private Button button2;
+        private Button button1;
+        private Label label13;
+        private TextBox txt_notes;
+        private Label label12;
+        private TextBox txt_finalApproval;
+        private Label label11;
+        private TextBox txt_internalRisk;
+        private Label label10;
+        private TextBox txt_outsideRisk;
+        private Label label9;
+        private TextBox txt_itemName;
+        private Label label8;
+        private TextBox txt_vpatLink;
+        private Label label7;
+        private Label label6;
+        private Label label5;
+        private Label label4;
+        private Label label3;
+        private Label label2;
+        private TextBox txt_requestDate;
+        private TextBox txt_requesting;
+        private TextBox txt_class;
+        private TextBox txt_vpatStatus;
+        private TextBox txt_publisher;
+        private TextBox txt_type;
     }
 }
