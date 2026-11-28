@@ -89,7 +89,7 @@
             btn_createItem.TabIndex = 4;
             btn_createItem.Text = "Create Item";
             btn_createItem.UseVisualStyleBackColor = true;
-            btn_createItem.Click += button1_Click_2;
+            btn_createItem.Click += btnAdd_Click;
             // 
             // btn_modifyItem
             // 

@@ -12,21 +12,34 @@ namespace Milestone_5_Mockup
         List<DatabaseItem> accessibleItems = ObjectListFromFilePath.GetObjects();
 
 
-
-        public void button1_Click(object sender, EventArgs e)
+        // Creates a child form, takes object from child form, adds it to list box.
+        // Then forces the display to refresh with the new item.
+        private void btnAdd_Click(object sender, EventArgs e)
         {
+            using (ItemCreation child = new ItemCreation(accessibleItems.Max(p => p.ItemId)))
+            {
+                if (child.ShowDialog() == DialogResult.OK)
+                {
+                    var itemToAdd = child.item;
+                    accessibleItems.Add(itemToAdd);
+                    displayCurrentItems();
+                }
 
+            }
         }
+
 
         public void displayCurrentItems()
         {
-            
+
+            lbx_itemDisplay.Items.Clear();
+
 
             var results = from i in accessibleItems
                           orderby i.ItemId
                           select new
                           {
-                              
+
                               i.ItemName,
                               i.TextbookOrSoftware,
                               i.ItemVersion,
@@ -83,7 +96,7 @@ namespace Milestone_5_Mockup
 
         }
 
-        private void button1_Click_2(object sender, EventArgs e)
+        private void btn_createItem_Click(object sender, EventArgs e)
         {
 
         }
