@@ -36,6 +36,7 @@
             btn_modifyItem = new Button();
             btn_viewItem = new Button();
             button4 = new Button();
+            label2 = new Label();
             SuspendLayout();
             // 
             // lbx_itemDisplay
@@ -77,6 +78,7 @@
             Search.Location = new Point(564, 48);
             Search.Margin = new Padding(4, 5, 4, 5);
             Search.Name = "Search";
+            Search.PlaceholderText = "Search";
             Search.Size = new Size(217, 31);
             Search.TabIndex = 3;
             // 
@@ -122,11 +124,23 @@
             button4.Text = "Main Menu";
             button4.UseVisualStyleBackColor = true;
             // 
+            // label2
+            // 
+            label2.BorderStyle = BorderStyle.FixedSingle;
+            label2.Location = new Point(564, 16);
+            label2.Margin = new Padding(0, 0, 0, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(217, 27);
+            label2.TabIndex = 8;
+            label2.Text = "Search item by name";
+            label2.TextAlign = ContentAlignment.TopCenter;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label2);
             Controls.Add(button4);
             Controls.Add(btn_viewItem);
             Controls.Add(btn_modifyItem);
@@ -152,5 +166,6 @@
         private Button btn_modifyItem;
         private Button btn_viewItem;
         private Button button4;
+        private Label label2;
     }
 }
