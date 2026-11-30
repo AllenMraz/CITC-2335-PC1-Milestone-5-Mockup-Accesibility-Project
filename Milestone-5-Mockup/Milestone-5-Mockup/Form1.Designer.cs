@@ -150,7 +150,7 @@
             Controls.Add(SignInBtn);
             Controls.Add(lbx_itemDisplay);
             Name = "Form1";
-            Text = "Form1";
+            Text = "View Items Currently Tracked";
             Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();

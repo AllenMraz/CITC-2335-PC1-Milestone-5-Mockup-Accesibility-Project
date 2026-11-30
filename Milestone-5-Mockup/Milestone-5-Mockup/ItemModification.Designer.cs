@@ -356,7 +356,7 @@
             Controls.Add(txt_publisher);
             Controls.Add(txt_type);
             Name = "ItemModification";
-            Text = "Form2";
+            Text = "Modify Item";
             ResumeLayout(false);
             PerformLayout();
         }
