@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Milestone_5_Mockup
 {
-    public partial class Form1 : Form
+    public partial class btnDelete : Form
     {
-        public Form1()
+        public btnDelete()
         {
             InitializeComponent();
             displayCurrentItems();
@@ -13,7 +13,7 @@ namespace Milestone_5_Mockup
 
         private DatabaseItemContext context = new();
 
-        public Form1(DatabaseItemContext ctx) => context = ctx;
+        public btnDelete(DatabaseItemContext ctx) => context = ctx;
         // I moved the list outside of the
 
 
@@ -39,9 +39,9 @@ namespace Milestone_5_Mockup
 
         public void displayCurrentItems()
         {
-        
-        var accessibleItems = context.DatabaseItems.ToList();
-        lbx_itemDisplay.Items.Clear();
+
+            var accessibleItems = context.DatabaseItems.ToList();
+            lbx_itemDisplay.Items.Clear();
 
 
             var results = from i in accessibleItems
@@ -109,7 +109,7 @@ namespace Milestone_5_Mockup
         {
 
             var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
-                if (selectedItem == null)
+            if (selectedItem == null)
             {
                 MessageBox.Show("Please select an item to modify.");
                 return;
@@ -132,15 +132,40 @@ namespace Milestone_5_Mockup
                     selectedItem.FinalApproval = child.item.FinalApproval;
                     selectedItem.AdditionalNotes = child.item.AdditionalNotes;
                     selectedItem.ItemVersion = child.item.ItemVersion;
-                    
+
                     context.DatabaseItems.Update(selectedItem);
                     context.SaveChanges();
                     displayCurrentItems();
-                    
+
                 }
 
             }
-            
+
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
+            if (selectedItem == null)
+            {
+                MessageBox.Show("Please select an item to delete.");
+                return;
+            }
+            DialogResult button = MessageBox.Show("Are you sure you want to delete this item?", "Delete Confirmation", MessageBoxButtons.YesNo);
+            if (button == DialogResult.Yes)
+            {
+
+                if (selectedItem != null)
+                {
+                    context.DatabaseItems.Remove(selectedItem);
+                    context.SaveChanges();
+                    displayCurrentItems();
+                }
+                else
+                {
+                    displayCurrentItems();
+                }
+            }
         }
     }
 }
