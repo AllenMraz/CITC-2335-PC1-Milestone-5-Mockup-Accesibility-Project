@@ -21,6 +21,12 @@ namespace Milestone_5_Mockup
         public DatabaseItem item;
         public void confirmModification(object sender, EventArgs e)
         {
+            if(string.IsNullOrWhiteSpace(txt_itemName.Text) || string.IsNullOrWhiteSpace(txt_type.Text) || string.IsNullOrWhiteSpace(txt_publisher.Text) || string.IsNullOrWhiteSpace(txt_class.Text) || string.IsNullOrWhiteSpace(txt_requesting.Text))
+            {
+                MessageBox.Show("Please fill in all required fields.");
+                return;
+            }
+
             item = new()
             {
                 ItemId = currIndex,
