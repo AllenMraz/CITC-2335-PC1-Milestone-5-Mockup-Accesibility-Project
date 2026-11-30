@@ -66,5 +66,10 @@ namespace Milestone_5_Mockup
         {
             this.Close();
         }
+
+        private void ItemModification_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

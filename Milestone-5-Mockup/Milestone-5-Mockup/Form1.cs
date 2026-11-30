@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Milestone_5_Mockup
 {
-    public partial class btnDelete : Form
+    public partial class Form1 : Form
     {
-        public btnDelete()
+        public Form1()
         {
             InitializeComponent();
             displayCurrentItems();
@@ -13,7 +13,7 @@ namespace Milestone_5_Mockup
 
         private DatabaseItemContext context = new();
 
-        public btnDelete(DatabaseItemContext ctx) => context = ctx;
+        public Form1(DatabaseItemContext ctx) => context = ctx;
         // I moved the list outside of the
 
 
@@ -167,5 +167,21 @@ namespace Milestone_5_Mockup
                 }
             }
         }
+
+        private void btn_viewItem_Click(object sender, EventArgs e) 
+        {
+            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
+
+            if (selectedItem == null)
+            {
+                MessageBox.Show("Please select an item to modify.");
+                return;
+            }
+            Form viewItem = new ViewDetails(selectedItem);
+            viewItem.Show();
+
+        }
+
+        private void Search_TextChanged(object sender, EventArgs e) { }
     }
 }

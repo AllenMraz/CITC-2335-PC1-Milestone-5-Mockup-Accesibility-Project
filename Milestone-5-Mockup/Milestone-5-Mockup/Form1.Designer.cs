@@ -1,6 +1,6 @@
 ﻿namespace Milestone_5_Mockup
 {
-    partial class btnDelete
+    partial class Form1
     {
         /// <summary>
         ///  Required designer variable.
@@ -78,6 +78,7 @@
             Search.PlaceholderText = "Search";
             Search.Size = new Size(153, 23);
             Search.TabIndex = 3;
+            Search.TextChanged += Search_TextChanged;
             // 
             // btn_createItem
             // 
@@ -107,6 +108,7 @@
             btn_viewItem.TabIndex = 6;
             btn_viewItem.Text = "View Item Details";
             btn_viewItem.UseVisualStyleBackColor = true;
+            btn_viewItem.Click += btn_viewItem_Click;
             // 
             // button4
             // 
@@ -153,7 +155,7 @@
             Controls.Add(label1);
             Controls.Add(SignInBtn);
             Controls.Add(lbx_itemDisplay);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "btnDelete";
             Text = "View Items Currently Tracked";
             Load += Form1_Load;
