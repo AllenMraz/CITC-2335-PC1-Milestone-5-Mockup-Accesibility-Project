@@ -1,3 +1,6 @@
+
+using Microsoft.EntityFrameworkCore;
+
 namespace Milestone_5_Mockup
 {
     public partial class Form1 : Form
@@ -6,23 +9,27 @@ namespace Milestone_5_Mockup
         {
             InitializeComponent();
             displayCurrentItems();
-            DatabaseItemContext context = new DatabaseItemContext();
         }
 
+        private DatabaseItemContext context = new();
+
+        public Form1(DatabaseItemContext ctx) => context = ctx;
         // I moved the list outside of the
-        public List<DatabaseItem> accessibleItems = ObjectListFromFilePath.GetObjects();
+
 
 
         // Creates a child form, takes object from child form, adds it to list box.
         // Then forces the display to refresh with the new item.
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            var accessibleItems = context.DatabaseItems.ToList();
             using (ItemCreation child = new ItemCreation(accessibleItems.Max(p => p.ItemId)))
             {
                 if (child.ShowDialog() == DialogResult.OK)
                 {
                     var itemToAdd = child.item;
-                    accessibleItems.Add(itemToAdd);
+                    context.DatabaseItems.Add(itemToAdd);
+                    context.SaveChanges();
                     displayCurrentItems();
                 }
 
@@ -32,8 +39,9 @@ namespace Milestone_5_Mockup
 
         public void displayCurrentItems()
         {
-
-            lbx_itemDisplay.Items.Clear();
+        
+        var accessibleItems = context.DatabaseItems.ToList();
+        lbx_itemDisplay.Items.Clear();
 
 
             var results = from i in accessibleItems
@@ -99,23 +107,40 @@ namespace Milestone_5_Mockup
 
         private void btn_modifyItem_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex - 1, accessibleItems[lbx_itemDisplay.SelectedIndex - 1]))
-                {
-                    if (child.ShowDialog() == DialogResult.OK)
-                    {
-                        var itemToAdd = child.item;
-                        accessibleItems[lbx_itemDisplay.SelectedIndex - 1] = itemToAdd;
-                        displayCurrentItems();
-                    }
 
-                }
-            }
-            catch (ArgumentOutOfRangeException)
+            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
+                if (selectedItem == null)
             {
                 MessageBox.Show("Please select an item to modify.");
+                return;
             }
+            using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex, selectedItem))
+            {
+                if (child.ShowDialog() == DialogResult.OK)
+                {
+                    selectedItem.ItemName = child.item.ItemName;
+                    selectedItem.TextbookOrSoftware = child.item.TextbookOrSoftware;
+                    selectedItem.Publisher = child.item.Publisher;
+                    selectedItem.VpatStatus = child.item.VpatStatus;
+                    selectedItem.ClassRequesting = child.item.ClassRequesting;
+                    selectedItem.IndividualRequesting = child.item.IndividualRequesting;
+                    selectedItem.VpatRequestDate = child.item.VpatRequestDate;
+                    selectedItem.VpatLink = child.item.VpatLink;
+                    selectedItem.VpatOutreachDate = child.item.VpatOutreachDate;
+                    selectedItem.OutsideRiskAssessment = child.item.OutsideRiskAssessment;
+                    selectedItem.InternalRiskAssessment = child.item.InternalRiskAssessment;
+                    selectedItem.FinalApproval = child.item.FinalApproval;
+                    selectedItem.AdditionalNotes = child.item.AdditionalNotes;
+                    selectedItem.ItemVersion = child.item.ItemVersion;
+                    
+                    context.DatabaseItems.Update(selectedItem);
+                    context.SaveChanges();
+                    displayCurrentItems();
+                    
+                }
+
+            }
+            
         }
     }
 }

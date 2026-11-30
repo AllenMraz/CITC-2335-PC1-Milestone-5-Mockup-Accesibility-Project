@@ -28,7 +28,6 @@ namespace Milestone_5_Mockup
         {
             item = new()
             {
-                ItemId = currIndex,
                 ItemName = txt_itemName.Text,
                 TextbookOrSoftware = txt_type.Text,
                 Publisher = txt_publisher.Text,
