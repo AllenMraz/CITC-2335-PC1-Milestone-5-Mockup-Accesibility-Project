@@ -13,6 +13,10 @@ namespace Milestone_5_Mockup
 
         private DatabaseItemContext context = new();
 
+        private List<DatabaseItem> search = new();
+
+        bool isSearching = false;
+
         public Form1(DatabaseItemContext ctx) => context = ctx;
         // I moved the list outside of the
 
@@ -39,8 +43,17 @@ namespace Milestone_5_Mockup
 
         public void displayCurrentItems()
         {
+            List<DatabaseItem> accessibleItems;
 
-            var accessibleItems = context.DatabaseItems.ToList();
+            if (search != null && isSearching)
+            {
+                accessibleItems = search;
+            }
+            else
+            {
+                accessibleItems = context.DatabaseItems.ToList();
+            }
+
             lbx_itemDisplay.Items.Clear();
 
 
@@ -182,6 +195,20 @@ namespace Milestone_5_Mockup
 
         }
 
-        private void Search_TextChanged(object sender, EventArgs e) { }
+        private void Search_TextChanged(object sender, EventArgs e) 
+        {
+            search = context.DatabaseItems.ToList();
+            if (string.IsNullOrWhiteSpace(Search.Text))
+            {
+                isSearching = false;
+            }
+            else
+            {
+                search = search.Where(i => i.ItemName.ToLower().Contains(Search.Text.ToLower().Trim())).ToList();
+                isSearching = true;
+            }
+            displayCurrentItems();
+
+        }
     }
 }
