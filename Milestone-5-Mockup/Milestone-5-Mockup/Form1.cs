@@ -6,6 +6,7 @@ namespace Milestone_5_Mockup
         {
             InitializeComponent();
             displayCurrentItems();
+            DatabaseItemContext context = new DatabaseItemContext();
         }
 
         // I moved the list outside of the
@@ -98,15 +99,22 @@ namespace Milestone_5_Mockup
 
         private void btn_modifyItem_Click(object sender, EventArgs e)
         {
-            using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex - 1, accessibleItems[lbx_itemDisplay.SelectedIndex - 1]))
+            try
             {
-                if (child.ShowDialog() == DialogResult.OK)
+                using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex - 1, accessibleItems[lbx_itemDisplay.SelectedIndex - 1]))
                 {
-                    var itemToAdd = child.item;
-                    accessibleItems[lbx_itemDisplay.SelectedIndex - 1] = itemToAdd;
-                    displayCurrentItems();
-                }
+                    if (child.ShowDialog() == DialogResult.OK)
+                    {
+                        var itemToAdd = child.item;
+                        accessibleItems[lbx_itemDisplay.SelectedIndex - 1] = itemToAdd;
+                        displayCurrentItems();
+                    }
 
+                }
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                MessageBox.Show("Please select an item to modify.");
             }
         }
     }
