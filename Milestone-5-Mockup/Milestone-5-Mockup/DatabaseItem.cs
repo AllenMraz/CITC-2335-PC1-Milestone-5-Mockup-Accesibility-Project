@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Milestone_5_Mockup
@@ -43,6 +44,16 @@ namespace Milestone_5_Mockup
         public string? FinalApproval { get; set; } = "Pending";
 
         public string AdditionalNotes { get; set; } = string.Empty;
+
+        public override string ToString() => Fit(ItemName, 20) + Fit(TextbookOrSoftware, 20)+ Fit(ItemVersion, 5)+ Fit(VpatStatus, 15)+FinalApproval;
+
+        private static string Fit(string? text, int width)
+        {
+            text ??= string.Empty;
+            return text.Length > width
+                ? text.Substring(0, width)
+                : text.PadRight(width);
+        }
 
     }
 }

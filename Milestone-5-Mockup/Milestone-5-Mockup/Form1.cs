@@ -57,19 +57,6 @@ namespace Milestone_5_Mockup
             lbx_itemDisplay.Items.Clear();
 
 
-            var results = from i in accessibleItems
-                          orderby i.ItemId
-                          select new
-                          {
-
-                              i.ItemName,
-                              i.TextbookOrSoftware,
-                              i.ItemVersion,
-                              i.VpatStatus,
-                              i.FinalApproval
-
-                          };
-
             string firstName = string.Empty;
 
             // This displays the first row as descriptors for what the information displayed is.
@@ -80,27 +67,11 @@ namespace Milestone_5_Mockup
                                     "VPAT/WCAG".PadRight(15) +
                                     "Approval");
 
-            foreach (var t in results)
+            foreach (var item in accessibleItems.OrderBy(i => i.ItemId))
             {
-
-                // This has been updated to display the item information from the linq query.
-
-                lbx_itemDisplay.Items.Add(Fit(t.ItemName, 20) +
-                                            Fit(t.TextbookOrSoftware, 20) +
-                                            Fit(t.ItemVersion, 5) +
-                                            Fit(t.VpatStatus, 15) +
-                                            t.FinalApproval);
-
-
+                lbx_itemDisplay.Items.Add(item);
             }
-        }
-
-        private static string Fit(string text, int width)
-        {
-            text = text ?? "";
-            return text.Length > width
-                ? text.Substring(0, width)
-                : text.PadRight(width);
+            
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -120,78 +91,100 @@ namespace Milestone_5_Mockup
 
         private void btn_modifyItem_Click(object sender, EventArgs e)
         {
-
-            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
-            if (selectedItem == null)
+            if(lbx_itemDisplay.SelectedItem is DatabaseItem selectedItem)
+            {
+                var chosenItem = context.DatabaseItems.Find(selectedItem.ItemId);
+                if (chosenItem == null)
+                {
+                    MessageBox.Show("Please select an item to modify.");
+                    return;
+                }
+                using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex, chosenItem))
+                {
+                    if (child.ShowDialog() == DialogResult.OK)
+                    {
+                        chosenItem.ItemName = child.item.ItemName;
+                        chosenItem.TextbookOrSoftware = child.item.TextbookOrSoftware;
+                        chosenItem.Publisher = child.item.Publisher;
+                        chosenItem.VpatStatus = child.item.VpatStatus;
+                        chosenItem.ClassRequesting = child.item.ClassRequesting;
+                        chosenItem.IndividualRequesting = child.item.IndividualRequesting;
+                        chosenItem.VpatRequestDate = child.item.VpatRequestDate;
+                        chosenItem.VpatLink = child.item.VpatLink;
+                        chosenItem.VpatOutreachDate = child.item.VpatOutreachDate;
+                        chosenItem.OutsideRiskAssessment = child.item.OutsideRiskAssessment;
+                        chosenItem.InternalRiskAssessment = child.item.InternalRiskAssessment;
+                        chosenItem.FinalApproval = child.item.FinalApproval;
+                        chosenItem.AdditionalNotes = child.item.AdditionalNotes;
+                        chosenItem.ItemVersion = child.item.ItemVersion;
+                        context.DatabaseItems.Update(chosenItem);
+                        context.SaveChanges();
+                        displayCurrentItems();
+                    }
+                }
+            }
+            else
             {
                 MessageBox.Show("Please select an item to modify.");
-                return;
-            }
-            using (ItemModification child = new ItemModification(lbx_itemDisplay.SelectedIndex, selectedItem))
-            {
-                if (child.ShowDialog() == DialogResult.OK)
-                {
-                    selectedItem.ItemName = child.item.ItemName;
-                    selectedItem.TextbookOrSoftware = child.item.TextbookOrSoftware;
-                    selectedItem.Publisher = child.item.Publisher;
-                    selectedItem.VpatStatus = child.item.VpatStatus;
-                    selectedItem.ClassRequesting = child.item.ClassRequesting;
-                    selectedItem.IndividualRequesting = child.item.IndividualRequesting;
-                    selectedItem.VpatRequestDate = child.item.VpatRequestDate;
-                    selectedItem.VpatLink = child.item.VpatLink;
-                    selectedItem.VpatOutreachDate = child.item.VpatOutreachDate;
-                    selectedItem.OutsideRiskAssessment = child.item.OutsideRiskAssessment;
-                    selectedItem.InternalRiskAssessment = child.item.InternalRiskAssessment;
-                    selectedItem.FinalApproval = child.item.FinalApproval;
-                    selectedItem.AdditionalNotes = child.item.AdditionalNotes;
-                    selectedItem.ItemVersion = child.item.ItemVersion;
-
-                    context.DatabaseItems.Update(selectedItem);
-                    context.SaveChanges();
-                    displayCurrentItems();
-
-                }
-
             }
 
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
-            if (selectedItem == null)
-            {
-                MessageBox.Show("Please select an item to delete.");
-                return;
-            }
-            DialogResult button = MessageBox.Show("Are you sure you want to delete this item?", "Delete Confirmation", MessageBoxButtons.YesNo);
-            if (button == DialogResult.Yes)
+
+            if (lbx_itemDisplay.SelectedItem is DatabaseItem selectedItem)
             {
 
-                if (selectedItem != null)
+                var chosenItem = context.DatabaseItems.Find(selectedItem.ItemId);
+
+                if (chosenItem == null)
                 {
-                    context.DatabaseItems.Remove(selectedItem);
-                    context.SaveChanges();
-                    displayCurrentItems();
+                    MessageBox.Show("Please select an item to delete.");
+                    return;
                 }
-                else
+                DialogResult button = MessageBox.Show("Are you sure you want to delete this item?", "Delete Confirmation", MessageBoxButtons.YesNo);
+                if (button == DialogResult.Yes)
                 {
-                    displayCurrentItems();
+
+                    if (chosenItem != null)
+                    {
+                        context.DatabaseItems.Remove(chosenItem);
+                        context.SaveChanges();
+                        displayCurrentItems();
+                    }
+                    else
+                    {
+                        displayCurrentItems();
+                    }
                 }
+            }
+            else
+            {
+                MessageBox.Show("Please select an item to delete.");
             }
         }
 
         private void btn_viewItem_Click(object sender, EventArgs e) 
         {
-            var selectedItem = context.DatabaseItems.Find(lbx_itemDisplay.SelectedIndex);
-
-            if (selectedItem == null)
+            if (lbx_itemDisplay.SelectedItem is DatabaseItem selectedItem)
             {
-                MessageBox.Show("Please select an item to modify.");
-                return;
+
+
+                var chosenItem = context.DatabaseItems.Find(selectedItem.ItemId);
+
+                if (chosenItem == null)
+                {
+                    MessageBox.Show("Please select an item to modify.");
+                    return;
+                }
+                Form viewItem = new ViewDetails(chosenItem);
+                viewItem.Show();
             }
-            Form viewItem = new ViewDetails(selectedItem);
-            viewItem.Show();
+            else
+            {
+                MessageBox.Show("Please select an item to view.");
+            }
 
         }
 
